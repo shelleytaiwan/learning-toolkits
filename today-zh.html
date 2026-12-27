@@ -12,7 +12,7 @@ h2{font-size:clamp(26px,4vw,40px)}h3{margin:clamp(26px,4.5vh,44px) 0 14px;font-s
 .date{text-align:center;color:var(--hl);font:900 clamp(20px,3vw,28px) "Noto Serif TC",serif}
 img{display:block;max-width:min(100%,420px);margin:22px auto;border:1px solid var(--line)}
 .box{background:var(--card);border:1px solid var(--line);padding:20px 22px;margin-bottom:14px}.text{font-size:clamp(22px,2.8vw,30px)}.text p{margin:0 0 .7em}
-.k .text{font-family:"KaiTi","DFKai-SB","BiauKai",serif}.box b{cursor:pointer;font-size:1.2em;margin-right:.6em}small{color:var(--muted)}
+.k .text{font-family:"KaiTi","DFKai-SB","BiauKai",serif}.box b{cursor:pointer;font-size:1.2em;margin-right:.6em}small{color:var(--muted)}.qa{font-size:18px}.qa small{font-size:15px}
 .months{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:18px}.months button{padding:5px 10px;font-size:14px}.months .lab{width:100%;text-align:center;color:var(--muted);font-size:14px}footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}</style></head><body class="k">
 <a class="home" href="https://shelleytaiwan.github.io/learning-toolkits/">← 返回主頁</a><main id="m" class="w"></main><footer>Shelleytaiwan 製作 · 2027· 請勿商用</footer><script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/t2cn.js"></script>
 <script>
@@ -864,6 +864,6 @@ m.innerHTML=`<div class="bar">${b(Z?'日期列表':'All dates','cur=null;draw()'
 <div class="bar">${b(Z?T('朗讀'):'Read aloud','speak(items().p)')}${b(Z?'停止':'Stop','stop()')}</div>
 <div class="box text">${c.p.map(p=>s('p',p)).join('')}</div><h3>${Z?T('生詞'):'Vocabulary'}</h3>`+
 c.v.map(v=>`<div class="box">${s('b',v[0])}${Z?`${v[1]}<br><small>EN ${v[2]}　日 ${v[3]}</small>`:`<small>${v[1]}　${v[2]}</small><br>${s('span',v[3])}`}</div>`).join('')+
-`<h3>${Z?T('問答'):'Questions'}</h3>`+d.q.map((q,i)=>`<div class="box">${i+1}. ${s('span',q[0])}<details><summary><small>${Z?T('參考回答'):'Sample answer'}</small></summary>${T(q[1])}</details></div>`).join('')}
+`<h3>${Z?T('問答'):'Questions'}</h3>`+d.q.map((q,i)=>`<div class="box qa">${i+1}. ${s('span',q[0])}<details><summary><small>${Z?T('參考回答'):'Sample answer'}</small></summary>${T(q[1])}</details></div>`).join('')}
 speechSynthesis.getVoices();draw();
 </script></body></html>
