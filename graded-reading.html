@@ -39,7 +39,8 @@ const spk=id=>`<button class="spk" aria-label="播放" data-play="${id}">${ICON}
 let au,run=0;
 function stop(){run++;au&&au.pause();speechSynthesis.cancel()}
 function one(id,text){return new Promise(done=>{
- const key=S.v==='m'?`${S.art}|${S.lv}|m|${id}`:`${S.art}|${S.sc}|${S.lv}|f|${id}`;
+ const nid=id.startsWith(S.lv+'-')?id.slice(S.lv.length+1):id;
+ const key=S.v==='m'?`${S.art}|${S.lv}|m|${nid}`:`${S.art}|${S.sc}|${S.lv}|f|${nid}`;
  const b64=AUDIO[key];let used;
  const tts=()=>{if(used)return;used=1;if(S.v==='m'){done();return}
   const u=new SpeechSynthesisUtterance(text);u.lang=S.sc==='t'?'zh-TW':'zh-CN';u.rate=.85*S.rate;
@@ -48,7 +49,7 @@ function one(id,text){return new Promise(done=>{
  au=new Audio('data:audio/mpeg;base64,'+b64);au.playbackRate=S.rate;au.onended=done;au.onerror=tts;au.play().catch(tts)})}
 const split=t=>t.match(/[^，。！？；：]+[，。！？；：]*[」』]?/g)||[t];
 const wait=t=>new Promise(r=>setTimeout(r,(/[。！？][」』]?$/.test(t)?1000:600)/S.rate));
-async function play(id){const d=ARTICLES[S.art].D[S.sc][S.lv],mm=id.match(/^(short|open)(\d+)$/),text=mm?d[mm[1]][+mm[2]]:d.text[+id.slice(1)];const me=run,a=split(text);for(let j=0;j<a.length&&me===run;j++){await one(id+'_'+j,a[j]);if(a.length>1)await wait(a[j])}}
+async function play(id){const d=ARTICLES[S.art].D[S.sc][S.lv],mm=id.match(/(?:^|-)(short|open)(\d+)$/),text=mm?d[mm[1]][+mm[2]]:d.text[+id.slice(1)];const me=run,a=split(text);for(let j=0;j<a.length&&me===run;j++){await one(id+'_'+j,a[j]);if(a.length>1)await wait(a[j])}}
 function mark(i){S.cur=i;document.querySelectorAll('.sent').forEach((e,j)=>e.classList.toggle('cur',j===i))}
 async function all(){stop();const me=run,t=ARTICLES[S.art].D[S.sc][S.lv].text;for(let i=0;i<t.length&&me===run;i++){mark(i);await one(S.lv+'-c'+i,t[i]);if(me===run)await wait(t[i])}if(me===run)mark(-1)}
 function chars(a){return a.map(([c,p,z])=>{if(!p||S.mode==='listen'||S.an==='無')return c;if(S.an==='拼音')return `<ruby>${c}<rt>${p}</rt></ruby>`;
